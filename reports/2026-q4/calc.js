@@ -118,7 +118,9 @@
                separated into real unsubscribes vs double-counting.                                          */
     const startSubs = countOn(cur.startSubsDate);
     const net3 = cur.network;
-    const networkSubs = net3.notes + net3.profilePage + net3.recommendations + net3.substackApp + net3.liveStream + net3.trackbacksOnboarding;
+    const moreSources = net3.moreSources || [];                                // extra Substack sources, one row each (added v2.8, Dec 14)
+    const networkSubs = net3.notes + net3.profilePage + net3.recommendations + net3.substackApp + net3.liveStream + net3.trackbacksOnboarding
+                      + moreSources.reduce((total, s) => total + s.subs, 0);   // add up every extra row's subscribers
     const channelSum = networkSubs + cur.directToApp.subs + cur.direct.subs + cur.external.subs;   // Sources rows added up (381)
     const quarterDays = daysBetween(cur.start, cur.end) + 1;                                          // 92 days in Jul-Sep
     const MONTH = 30.4375;                                                                           // 365.25 / 12
@@ -229,6 +231,7 @@
         sub("Recommendations", net3.recommendations, D.recommenders + " publications · " + dp(recsLow, 2) + "–" + dp(D.recsPerPublicationHigh, 2) + " subscribers each"),
         sub("Substack app", net3.substackApp),
         sub("Substack live stream", net3.liveStream),
+        ...moreSources.map(s => sub(s.name, s.subs)),                          // one row per extra source, in the order listed in data.js
         sub("Trackbacks & onboarding", net3.trackbacksOnboarding)
       ],
       directToApp: { visitors: comma(cur.directToApp.visitors), subs: comma(cur.directToApp.subs), conv: dp(pctOf(cur.directToApp.subs, cur.directToApp.visitors), 1), share: share(cur.directToApp.subs), cls: chanBand(cur.directToApp.subs, cur.directToApp.visitors).rate },
