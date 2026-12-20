@@ -21,8 +21,8 @@ window.BOARD_REPORTS = [
     file: "q42026boardreport.html",
     label: "2026 · Q4",
     season: "BRANCH · OCT – DEC",
-    asOf: "2026-12-17",
-    subscribers: 1172,
+    asOf: "2026-12-20",
+    subscribers: 1180,
     status: "In progress"
   },
   {
