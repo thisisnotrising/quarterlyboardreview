@@ -22,8 +22,8 @@ window.BOARD_DATA = {
   meta: {
     reportTitle: "Board Report",   // shown in the browser tab
     quarterLabel: "Q4 2026",                     // also used by the archive page
-    asOf: "2026-12-17",   // must equal the LAST date in "series" below (the page checks this). Pulled Dec 17 at about 12pm, so today is a partial day.
-    version: "v2.9",      // v2.0 = first Q4 build (new System Health rule, see section 9) · v2.1 = Q4 community quotes · v2.2 = quote swap · v2.3 = Oct 18 data refresh · v2.4 = Oct 22 data refresh · v2.5 = Oct 25 refresh (prepared, never uploaded) · v2.6 = Nov 7 data refresh + recommendation blurbs + milestone target set by stage pace (option C) · v2.7 = Nov 18 data refresh + off-season (Stackhunting paused Nov 1 – Jan 4) · v2.8 = Dec 14 data refresh (Substack re-sorted its source history; see section 5) · v2.9 = Dec 17 data refresh
+    asOf: "2026-12-20",   // must equal the LAST date in "series" below (the page checks this). Pulled Dec 20 at about 10am, so today is a partial day.
+    version: "v2.10",     // v2.0 = first Q4 build (new System Health rule, see section 9) · v2.1 = Q4 community quotes · v2.2 = quote swap · v2.3 = Oct 18 data refresh · v2.4 = Oct 22 data refresh · v2.5 = Oct 25 refresh (prepared, never uploaded) · v2.6 = Nov 7 data refresh + recommendation blurbs + milestone target set by stage pace (option C) · v2.7 = Nov 18 data refresh + off-season (Stackhunting paused Nov 1 – Jan 4) · v2.8 = Dec 14 data refresh (Substack re-sorted its source history; see section 5) · v2.9 = Dec 17 data refresh · v2.10 = Dec 20 data refresh
     publication: "Hi, Human",
     site: "thisisnotrising.org",
     motto: "Human in control. Not human in the loop."
@@ -66,7 +66,10 @@ window.BOARD_DATA = {
     ["2026-12-09", 1157], ["2026-12-10", 1161], ["2026-12-11", 1166], ["2026-12-12", 1168], ["2026-12-13", 1169],
     ["2026-12-14", 1167],   // v2.8 read 1,168 mid-day; the day closed at 1,167 (corrected Dec 17)
     /* Dec 17 pull: daily closing counts, Dec 15 -> Dec 17 (Dec 17 is a partial day). Same feed; its Dec 8 -> Dec 13 values match the counts above exactly. */
-    ["2026-12-15", 1168], ["2026-12-16", 1172], ["2026-12-17", 1172]
+    ["2026-12-15", 1168], ["2026-12-16", 1172],
+    ["2026-12-17", 1173],   // v2.9 read 1,172 mid-day; the day closed at 1,173 (corrected Dec 20)
+    /* Dec 20 pull: daily closing counts, Dec 18 -> Dec 20 (Dec 20 is a partial day). Same feed; its Dec 8 -> Dec 16 values match the counts above exactly. */
+    ["2026-12-18", 1173], ["2026-12-19", 1179], ["2026-12-20", 1180]
   ],
 
   /* ---------------------------------------------------------------------
@@ -109,8 +112,8 @@ window.BOARD_DATA = {
      Put the biggest row first: it gets the highlight.
      "restack: true" marks the rows that count as "Notes + profile page" in the callout.
      --------------------------------------------------------------------- */
-  /* Pulled Dec 17, range Jan 25 -> Dec 17. Rows add up to Substack's own total (1,251 = 1,058 / 84.57%; check: Direct to App 164 / 13.11% = 1,251).
-     (Previous pulls: Dec 14 1,245 · Nov 18 1,183 · Nov 7 1,142 · Oct 22 1,095.) Views/users and the Substack app's 56 free subs = Stats > Traffic, same range.
+  /* Pulled Dec 20, range Jan 25 -> Dec 20. Rows add up to Substack's own total (1,261 = 1,068 / 84.69%; check: Direct to App 164 / 13.01% = 1,261).
+     (Previous pulls: Dec 17 1,251 · Dec 14 1,245 · Nov 18 1,183 · Nov 7 1,142 · Oct 22 1,095.) Views/users and the Substack app's 57 free subs = Stats > Traffic, same range.
      SUBSTACK RE-SORTED ITS SOURCE HISTORY between Nov 18 and Dec 14. The same Jan 25 -> Nov 18 window that read 1,183 on Nov 18
      now reads 1,181, split differently: Notes 589 (was 597), Other 152 (was 185), Recommendations 92 (was 87), Profile discovery 107 (was 105),
      Trackbacks 4 (was 8), Email 6 (was 1), plus NEW rows carved out mostly from "Other": Notifications 26, Direct messages 6, Explore 2, Search 2,
@@ -118,18 +121,18 @@ window.BOARD_DATA = {
      so the shifts land here; locked baselines elsewhere are untouched.
      NEW ROWS follow the Nov 7 precedent: each new source gets its own row, NOT marked restack. Kathi confirmed Dec 14 (67%; counting
      Notifications, Direct messages, Explore and Search as restack rows would have read 70%). The Q4 table below does the same (moreSources).
-     Restack rows (unchanged definition): Notes, Profile discovery, substack.com other = Other (163) minus Substack app (56) = 107 (both unchanged Dec 17). */
+     Restack rows (unchanged definition): Notes, Profile discovery, substack.com other = Other (164) minus Substack app (57) = 107 (unchanged Dec 20). */
   sinceLaunch: {
     rows: [
-      { name: "Notes",                    views: null,   users: null,  subs: 615, restack: true },
-      { name: "Direct to app",            views: 10450,  users: 4672,  subs: 164 },
-      { name: "Profile discovery",        views: null,   users: null,  subs: 112, restack: true },
+      { name: "Notes",                    views: null,   users: null,  subs: 622, restack: true },
+      { name: "Direct to app",            views: 10491,  users: 4695,  subs: 164 },
+      { name: "Profile discovery",        views: null,   users: null,  subs: 114, restack: true },
       { name: "substack.com (other)",     views: null,   users: null,  subs: 107, restack: true },   // = Sources "Other" (163) minus "Substack app" (56)
       { name: "Recommendations",          views: null,   users: null,  subs: 105 },
-      { name: "Substack app",             views: 17207,  users: 5635,  subs: 56 },
+      { name: "Substack app",             views: 17313,  users: 5670,  subs: 57 },
       { name: "Substack notifications",   views: null,   users: null,  subs: 28 },    // NEW Dec 14 (split out of "Other" by Substack)
-      { name: "Direct",                   views: 10015,  users: 3696,  subs: 15 },
-      { name: "Email",                    views: 454,    users: 328,   subs: 6 },     // Sources calls it "Email clicks"
+      { name: "Direct",                   views: 10072,  users: 3716,  subs: 15 },
+      { name: "Email",                    views: 456,    users: 329,   subs: 6 },     // Sources calls it "Email clicks"
       { name: "Substack direct messages", views: null,   users: null,  subs: 6 },     // NEW Dec 14
       { name: "Substack onboarding",      views: null,   users: null,  subs: 5 },
       { name: "Substack live video",      views: null,   users: null,  subs: 5 },
@@ -140,7 +143,7 @@ window.BOARD_DATA = {
       { name: "Substack search",          views: null,   users: null,  subs: 3 },     // NEW Dec 14
       { name: "Substack leaderboards",    views: null,   users: null,  subs: 3 },
       { name: "google.com",               views: 48,     users: 40,    subs: 2 },
-      { name: "facebook.com",             views: 206,    users: 138,   subs: 1 },     // NEW row Dec 14 (first Facebook subscriber)
+      { name: "facebook.com",             views: 215,    users: 143,   subs: 1 },     // NEW row Dec 14 (first Facebook subscriber)
       { name: "linkedin.com",             views: 62,     users: 50,    subs: 1 },
       { name: "instagram.com",            views: 92,     users: 69,    subs: 1 }
     ]
@@ -171,18 +174,18 @@ window.BOARD_DATA = {
     inactive: [],                          // no days off so far this quarter. Add ["YYYY-MM-DD", "YYYY-MM-DD"] pairs when you take any.
     /* NOTE: Oct 1 is counted in BOTH the locked Q3 figure (which ran to Oct 1) and here (Q4 = the calendar quarter).
        That is 3 subscribers. Kept on purpose: Q3 is locked, and Q4 should start on the quarter's first day. */
-    newSubs: 296,                          // WHERE: Sources > custom Oct 1 -> Dec 17 > New subscribers: TOTAL = 261 / 88.18% = 296 (check: 28 / 9.46% = 296). Channel rows add to 298; Substack credits 2 people twice. Dec 14: 289
+    newSubs: 306,                          // WHERE: Sources > custom Oct 1 -> Dec 20 > New subscribers: TOTAL = 271 / 88.56% = 306 (check: 28 / 9.15% = 306). Channel rows add to 308; Substack credits 2 people twice. Dec 17: 296 · Dec 14: 289
 
-    /* Substack-network subscribers, split (Sources > New subscribers, Oct 1 -> Dec 17).
-       Profile page = Profile discovery (29) + "Other" (34) minus Substack app (17) = 46, the same definition Q3 used.
+    /* Substack-network subscribers, split (Sources > New subscribers, Oct 1 -> Dec 20).
+       Profile page = Profile discovery (30) + "Other" (35) minus Substack app (18) = 47, the same definition Q3 used.
        (Substack re-sorted its history since Nov 18: the Oct 1 -> Nov 18 window now reads 193 network subs, not 200. See section 5.) */
     network: {
-      visitors: 1405,                      // Sources > Unique visitors tab > "Substack" total
-      subsFromSources: 261,                // Sources > New subscribers tab > "Substack" row. The page checks that the split below adds up to this.
-      notes: 129,
-      profilePage: 46,                     // = Profile discovery (29) + Sources "Other" (34) - Traffic "substack app" free signups (17)
-      recommendations: 52,
-      substackApp: 17,
+      visitors: 1435,                      // Sources > Unique visitors tab > "Substack" total
+      subsFromSources: 271,                // Sources > New subscribers tab > "Substack" row. The page checks that the split below adds up to this.
+      notes: 136,
+      profilePage: 47,                     // = Profile discovery (30) + Sources "Other" (35) - Traffic "substack app" free signups (18)
+      recommendations: 53,
+      substackApp: 18,
       liveStream: 0,
       trackbacksOnboarding: 6,             // trackbacks (1) + onboarding (2) + chat (2) + leaderboards (1). Chat and Leaderboards stay folded in here (Nov 18 precedent)
       /* NEW SUBSTACK SOURCES, each on its own row (Kathi, Dec 14). Substack split these out of "Other" between Nov 18 and Dec 14.
@@ -195,10 +198,10 @@ window.BOARD_DATA = {
         { name: "Substack search",          subs: 1 }
       ]
     },
-    directToApp: { visitors: 1161, subs: 28 },
-    direct:      { visitors: 461,  subs: 6 },
-    external:    { visitors: 261,  subs: 3 }   // email clicks (101) + facebook (66, 1 sub) + instagram (30) + share links (23, 1 sub) + linkedin (16, 1 sub) + google (9)
-                                               // + nebularising.media (6) + thisisnotrising.org (5) + brave (2) + linktree (2) + chatgpt (1)
+    directToApp: { visitors: 1181, subs: 28 },
+    direct:      { visitors: 473,  subs: 6 },
+    external:    { visitors: 267,  subs: 3 }   // email clicks (102) + facebook (70, 1 sub) + instagram (30) + share links (23, 1 sub) + linkedin (16, 1 sub) + google (9)
+                                               // + nebularising.media (6) + thisisnotrising.org (5) + brave (2) + linktree (2) + chatgpt (1) + stackmas.aiblewmymind.com (1, new Dec 20)
   },
 
   offSeason: {
@@ -206,16 +209,16 @@ window.BOARD_DATA = {
     resume: "2027-01-04",
     milestoneMode: "offClock",               // CHOSEN Nov 18 (Kathi): "offClock" = paused days off the clock, organic arrivals kept as a bonus.
                                              // (Alternatives built and rejected: "pause" = no verdict until resume · "project" = keep Feb 15 target)
-    organicNewSubs: 135,                     // Sources total Nov 1 -> Dec 17 = 122 / 90.37% = 135 (check: 13 / 9.63% = 135). Dec 14: 128 · Nov 18: 61
-                                             // (This window's channel rows add to 141. We use Substack's own total, same method every refresh; its totals don't add up exactly across windows.)
+    organicNewSubs: 145,                     // Sources total Nov 1 -> Dec 20 = 132 / 91.03% = 145 (check: 13 / 8.97% = 145). Dec 17: 135 · Dec 14: 128 · Nov 18: 61
+                                             // (This window's channel rows add to 151. We use Substack's own total, same method every refresh; its totals don't add up exactly across windows.)
     engineMonth: { label: "October", newSubs: 158, days: 31 },   // Sources total Oct 1 -> Oct 31 = 143 / 90.51% = 158 (last full month of Stackhunting)
     stageNewSubsBefore: 116                  // Canopy's Stackhunting days: Sources total Oct 6 -> Oct 31 = 111 / 95.69% = 116
   },
 
   /* WHERE: Substack > Audience > Recommendations: "Substacks recommending you" */
-  recommenders: 71,                // read Dec 17 (71 on Dec 14, 70 on Nov 18, 65 on Nov 7, 58 on Oct 22)
+  recommenders: 71,                // read Dec 20 (71 on Dec 17, 71 on Dec 14, 70 on Nov 18, 65 on Nov 7, 58 on Oct 22)
   recsPerPublicationHigh: 1.48,   // MANUAL: upper end of the "subscribers each" range = since-launch subscribers from recommendations (105, Growth sources) / recommenders (71) = 1.479
-                                  // (the Recommendations page itself says 110 "came from recommendations"; the report uses Growth sources, per Clerk's Rules)
+                                  // (the Recommendations page itself says 111 "came from recommendations" (110 on Dec 17); the report uses Growth sources, per Clerk's Rules)
                                   // Part of the jump from 87 is Substack's Dec re-sort: Jan 25 -> Nov 18 alone now reads 92 from recommendations.
 
   /* ---------------------------------------------------------------------
@@ -334,7 +337,7 @@ window.BOARD_DATA = {
        Window Jun 22 -> Oct 5 = 106 days, minus Sep 7-11 off = 101 active days. Sources total = 462. */
     previousStage: { name: "Branch", from: 610, to: 987, start: "2026-06-22", end: "2026-10-05", startSubs: 611, endSubs: 989, newSubs: 462, activeDays: 101 },
     /* currentStage: newSubs = Sources total from start -> as-of date. Update every refresh. */
-    currentStage:  { name: "Canopy", from: 987, to: 1597, start: "2026-10-06", newSubs: 251, inactive: [] },   // Sources total Oct 6 -> Dec 17 = 228 / 90.84% = 251 (check: 24 / 9.56% = 251). Dec 14: 244 · Nov 18: 180
+    currentStage:  { name: "Canopy", from: 987, to: 1597, start: "2026-10-06", newSubs: 261, inactive: [] },   // Sources total Oct 6 -> Dec 20 = 238 / 91.19% = 261 (check: 24 / 9.2% = 261). Dec 17: 251 · Dec 14: 244 · Nov 18: 180
     fragmentDays: 14                            // a stage with fewer active days than this is a "fragment": shown, never alarmed (Clerk's Rule)
   },
 
